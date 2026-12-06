@@ -35,9 +35,11 @@ if ! command -v swiftc >/dev/null 2>&1; then
 fi
 
 echo "==> Compiling native macOS helpers..."
+rm -f "${PROJECT_DIR}/scripts/gui-apps"
 swiftc -swift-version 5 -O -framework Cocoa \
   "${PROJECT_DIR}/scripts/gui-apps.swift" \
   -o "${PROJECT_DIR}/scripts/gui-apps"
+codesign --force --sign - "${PROJECT_DIR}/scripts/gui-apps" >/dev/null 2>&1 || true
 
 chmod +x "${PROJECT_DIR}/menubar/build.sh" "${PROJECT_DIR}/scripts/frame-ctl.sh"
 "${PROJECT_DIR}/menubar/build.sh"

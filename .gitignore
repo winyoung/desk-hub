@@ -1,6 +1,7 @@
 # Logs & runtime artifacts
 *.log
 *.png
+!docs/*.png
 
 # Compiled binaries & macOS app bundle (rebuilt via scripts/install.sh)
 scripts/gui-apps

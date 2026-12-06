@@ -33,8 +33,12 @@ cat > "${APP_DIR}/Contents/Info.plist" << 'EOF'
 </plist>
 EOF
 
+rm -f "${BIN_DIR}/DeskHubMenu"
+
 swiftc -swift-version 5 -O -framework Cocoa -framework SwiftUI \
   "${DIR}/DeskHubMenu.swift" \
   -o "${BIN_DIR}/DeskHubMenu"
+
+codesign --force --deep --sign - "${APP_DIR}" >/dev/null 2>&1 || true
 
 echo "Built ${APP_DIR}"

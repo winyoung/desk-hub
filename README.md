@@ -6,6 +6,18 @@
 
 ---
 
+## 效果预览
+
+### 电子相框 1280×800 监控大屏
+![Desk Hub Photo Frame Dashboard](docs/dashboard.png)
+
+### macOS 原生顶部状态栏与监控浮层
+<p align="center">
+  <img src="docs/menubar-popover.png" alt="Desk Hub macOS Menu Bar Popover" width="420" />
+</p>
+
+---
+
 ## 核心特性
 
 ### 1. 相框端 1280×800 高对比度监控看板
@@ -53,9 +65,23 @@ cd desk-hub
 3. 注册两个用户级 `LaunchAgent`（`com.deskhub.monitor` 与 `com.deskhub.menubar`），实现开机自动在后台启动。
 
 安装完成后：
-- **本机浏览器预览**：打开 `http://127.0.0.1:3456`
+- **本机浏览器预览**：打开 `http://127.0.0.1:3456`（加 `?mask=1` 可隐藏主机名与真实局域网 IP，方便截屏分享）
 - **顶部状态栏**：自动出现 `温度 | 实时网速` 图标，点击即可展开浮层
 - **相框访问地址**：使用终端打印的 `http://<你的Mac局域网IP>:3456`
+
+### 日常手动启动 / 重启
+
+正常情况下两个后台服务会随 macOS 登录自动启动；如果你主动退出了状态栏图标或需要重启：
+
+```bash
+# 重新启动顶部状态栏图标（二选一）
+open ./menubar/DeskHubMenu.app
+# 或通过 LaunchAgent 拉起
+launchctl kickstart -k gui/$(id -u)/com.deskhub.menubar
+
+# 重启后台硬件监控服务
+launchctl kickstart -k gui/$(id -u)/com.deskhub.monitor
+```
 
 ### 卸载
 

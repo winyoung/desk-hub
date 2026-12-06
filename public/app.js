@@ -304,10 +304,11 @@
     var host = payload.host || {};
     var disk = payload.disk || {};
     var m = payload.metrics;
+    var maskMode = window.location.search.indexOf('mask=1') !== -1;
 
-    $('hostName').textContent = host.computerName || 'Mac';
+    $('hostName').textContent = maskMode ? 'MacBook Pro' : (host.computerName || 'Mac');
     $('chipBadge').textContent = host.chip || 'Apple Silicon';
-    $('endpointText').textContent = 'http://' + (host.lanIp || '127.0.0.1') + ':' + (host.port || 3456);
+    $('endpointText').textContent = 'http://' + (maskMode ? '192.168.1.100' : (host.lanIp || '127.0.0.1')) + ':' + (host.port || 3456);
 
     if (!m) return;
 

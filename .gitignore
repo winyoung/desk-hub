@@ -1,0 +1,13 @@
+# Logs & runtime artifacts
+*.log
+*.png
+
+# Compiled binaries & macOS app bundle (rebuilt via scripts/install.sh)
+scripts/gui-apps
+menubar/DeskHubMenu.app/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+node_modules/

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Desk Hub · Mac Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="root" class="viewport">
+    <!-- Top Header Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span id="statusDot" class="status-dot dot-warn"></span>
+        <span id="hostName" class="host-name">MacBook Pro</span>
+        <span id="chipBadge" class="chip-badge">Apple Silicon</span>
+        <span id="uptimeText" class="meta-pill">运行 --</span>
+      </div>
+      <div class="topbar-right">
+        <div class="battery-box">
+          <span id="batteryIcon" class="battery-icon">⚡</span>
+          <span id="batteryText" class="battery-text">--%</span>
+          <span id="dcPowerText" class="dc-power">-- W</span>
+        </div>
+        <div class="clock-box">
+          <span id="clockTime" class="clock-time">--:--:--</span>
+          <span id="clockDate" class="clock-date">----/--/--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 1: 4 Primary Telemetry Cards -->
+    <div class="row row-top">
+      <!-- CPU Card -->
+      <div class="card card-quarter">
+        <div class="card-head">
+          <span class="card-title">CPU 处理器</span>
+          <span id="cpuTempBadge" class="temp-pill temp-cool">--.-°C</span>
+        </div>
+        <div class="card-gauge-row">
+          <div class="gauge-wrap">
+            <canvas id="cpuGauge" width="136" height="136"></canvas>
+            <div class="gauge-center">
+              <div id="cpuPctVal" class="gauge-num">--%</div>
+              <div class="gauge-sub">活跃率</div>
+            </div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-item">
+              <div class="stat-label">CPU 温度</div>
+              <div id="cpuTempBig" class="stat-big temp-text-cool">--.-°C</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">E / P 频率</div>
+              <div id="cpuFreqText" class="stat-val">-- / -- MHz</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">CPU 功耗</div>
+              <div id="cpuPowerText" class="stat-val">-- W</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPU Card -->
+      <div class="card card-quarter">
+        <div class="card-head">
+          <span class="card-title">GPU 图形核心</span>
+          <span id="gpuTempBadge" class="temp-pill temp-cool">--.-°C</span>
+        </div>
+        <div class="card-gauge-row">
+          <div class="gauge-wrap">
+            <canvas id="gpuGauge" width="136" height="136"></canvas>
+            <div class="gauge-center">
+              <div id="gpuPctVal" class="gauge-num">--%</div>
+              <div class="gauge-sub">活跃率</div>
+            </div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-item">
+              <div class="stat-label">GPU 温度</div>
+              <div id="gpuTempBig" class="stat-big temp-text-cool">--.-°C</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">核心频率</div>
+              <div id="gpuFreqText" class="stat-val">-- MHz</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">显存 / 功耗</div>
+              <div id="gpuExtraText" class="stat-val">-- GB · -- W</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory Card -->
+      <div class="card card-quarter">
+        <div class="card-head">
+          <span class="card-title">统一内存</span>
+          <span id="memPressureBadge" class="badge-neutral">压力 --%</span>
+        </div>
+        <div class="card-gauge-row">
+          <div class="gauge-wrap">
+            <canvas id="memGauge" width="136" height="136"></canvas>
+            <div class="gauge-center">
+              <div id="memPctVal" class="gauge-num">--%</div>
+              <div class="gauge-sub">已使用</div>
+            </div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-item">
+              <div class="stat-label">RAM 占用</div>
+              <div id="memUsedBig" class="stat-val-lg">-- / -- GB</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Swap 交换</div>
+              <div id="swapText" class="stat-val">-- / -- GB</div>
+            </div>
+            <div class="mini-bar-track">
+              <div id="swapBar" class="mini-bar-fill bar-violet" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thermal Fans & Power Card -->
+      <div class="card card-quarter card-last">
+        <div class="card-head">
+          <span class="card-title">散热与功耗</span>
+          <span id="sysPowerBadge" class="badge-amber">-- W</span>
+        </div>
+        <div class="fan-list" id="fanList">
+          <div class="fan-row">
+            <div class="fan-meta">
+              <span class="fan-name">风扇 1</span>
+              <span id="fan0Rpm" class="fan-rpm">-- RPM</span>
+            </div>
+            <div class="mini-bar-track">
+              <div id="fan0Bar" class="mini-bar-fill bar-cyan" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="fan-row">
+            <div class="fan-meta">
+              <span class="fan-name">风扇 2</span>
+              <span id="fan1Rpm" class="fan-rpm">-- RPM</span>
+            </div>
+            <div class="mini-bar-track">
+              <div id="fan1Bar" class="mini-bar-fill bar-cyan" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="power-grid">
+          <div class="power-cell">
+            <div class="power-lbl">芯片</div>
+            <div id="chipPowerVal" class="power-num">--W</div>
+          </div>
+          <div class="power-cell">
+            <div class="power-lbl">屏幕</div>
+            <div id="dispPowerVal" class="power-num">--W</div>
+          </div>
+          <div class="power-cell power-cell-last">
+            <div class="power-lbl">内存</div>
+            <div id="ramPowerVal" class="power-num">--W</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Top 18 Per-App Memory Usage (3 Columns) -->
+    <div class="row row-mid">
+      <div class="card card-full card-last">
+        <div class="card-head">
+          <span class="card-title">应用内存占用排行</span>
+          <div class="legend-row">
+            <span class="legend-item">已打开 <b id="appsProcCount">-- 个应用</b></span>
+            <span class="legend-item">合计 <b id="appsTopTotal">-- GB</b></span>
+            <span class="legend-item"><span class="legend-dot dot-down"></span><b id="netMiniDown">--</b></span>
+            <span class="legend-item"><span class="legend-dot dot-up"></span><b id="netMiniUp">--</b></span>
+          </div>
+        </div>
+        <div class="apps-grid">
+          <div id="appsCol0" class="apps-col apps-col-gap"></div>
+          <div id="appsCol1" class="apps-col apps-col-gap"></div>
+          <div id="appsCol2" class="apps-col"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Core Bars + Disk Space + Controls -->
+    <div class="row row-bot">
+      <!-- Per-Core Load -->
+      <div class="card card-cores">
+        <div class="card-head">
+          <span class="card-title">CPU 分核实时负载</span>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot dot-ecore"></span>能效核 (E)</span>
+            <span class="legend-item"><span class="legend-dot dot-pcore"></span>性能核 (P)</span>
+          </div>
+        </div>
+        <div id="coreBars" class="core-bars"></div>
+      </div>
+
+      <!-- Disk Storage -->
+      <div class="card card-disk">
+        <div class="card-head">
+          <span class="card-title">系统磁盘</span>
+          <span id="diskPctBadge" class="badge-neutral">--%</span>
+        </div>
+        <div class="disk-main">
+          <div id="diskMainText" class="disk-big">-- GB</div>
+          <div id="diskSubText" class="disk-sub">可用 -- GB / 共 -- GB</div>
+        </div>
+        <div class="disk-bar-track">
+          <div id="diskBarFill" class="disk-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Controls & Future AI Slot -->
+      <div class="card card-ctrl card-last">
+        <div class="card-head">
+          <span class="card-title">Desk Hub</span>
+          <span id="connLabel" class="badge-green">在线</span>
+        </div>
+        <div id="endpointText" class="endpoint-text">http://--:3456</div>
+        <div class="ctrl-btns">
+          <button id="dimBtn" class="ctrl-btn" type="button">护眼模式</button>
+          <button id="reloadBtn" class="ctrl-btn ctrl-btn-last" type="button">刷新看板</button>
+        </div>
+        <div class="future-slot">AI 额度模块预留位 · 随时接入 Anti / Codex</div>
+      </div>
+    </div>
+
+    <!-- Offline Overlay Banner -->
+    <div id="offlineBanner" class="offline-banner hidden">
+      <span>正在等待 Mac 监控服务重连...</span>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

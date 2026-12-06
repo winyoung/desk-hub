@@ -1,0 +1,12 @@
+{
+  "name": "desk-hub",
+  "version": "1.0.0",
+  "description": "Mac hardware & thermal monitor dashboard for Uhale Android 6 photo frame (1280x800)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
